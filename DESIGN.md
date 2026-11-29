@@ -147,7 +147,9 @@ Ordem nas grades: o mais novo ou mais importante primeiro.
 
 ### Linha do tempo (`.timeline-item`)
 
-Grade de `180px` + resto. À esquerda, período em mono 11px `--muted`; à direita, papel (`.timeline-role`, 400), organização em mono laranja (`.timeline-company`), descrição em `--muted` e etiquetas. Usada em Experiência, Palestras e Formação.
+Grade de `180px` + resto. À esquerda, período em mono 11px `--muted`; à direita, papel (`.timeline-role`, 400), organização em mono laranja (`.timeline-company`), descrição em `--muted` e etiquetas. Usada em Hackathons, Experiência, Palestras e Formação.
+
+Usada também em Hackathons, onde cada item pode terminar com um link para o repositório (`.timeline-link`, mono 11px laranja, "repositório ↗"). Em Hackathons, o resultado só aparece quando houve prêmio; participação sem prêmio entra sem menção ao resultado.
 
 Variação para listas: `.cert-list`, com nome à esquerda e metadados em mono à direita (`instituição · ano · horas`).
 
@@ -209,6 +211,9 @@ Na home, só o copyright. **Em janeiro, atualizar o ano em todas as páginas.**
 ## Movimento
 
 - **Entrada:** a animação `fadeUp` (sobe 16px e aparece, 0,6 s) é usada só no topo da home, em cascata de 0,1 s.
+- **Home, ao rolar** (`motion.js`, sem biblioteca): títulos de seção, parágrafos, etiquetas, cartões e itens da linha do tempo sobem 16 px e aparecem ao entrar na tela (0,6 s), com cascata de 80 ms entre cartões da mesma grade (no máximo 6 passos). Os números da faixa do topo contam de zero até o valor em 1,2 s. Nas linhas do tempo (Experiência, Palestras, Formação), uma linha laranja de 1 px desce pela esquerda conforme a rolagem e cada item acende um ponto laranja quando a linha passa por ele.
+- **Brilho nos cartões:** no computador, um brilho laranja de 9% de opacidade segue o mouse dentro dos `.contact-card`. Não aparece em telas de toque.
+- **Regras do `motion.js`:** as classes de animação só valem com `.js-motion` no `<html>`, que o script põe apenas se o JavaScript roda e o sistema não pede menos movimento. O que já está na tela ao abrir aparece na hora, e há uma proteção que mostra tudo após 3 s se o navegador não avisar. Assim nenhum conteúdo depende da animação para ser visto.
 - **Hover:** transições de `0.2s` em cor e borda; os cartões do catálogo sobem 1px.
 - **Rolagem:** `scroll-behavior: smooth`.
 - Animação nova precisa de motivo (seguir, revelar ou enfatizar) e deve respeitar `@media (prefers-reduced-motion: reduce)`, desligando-se para quem pediu menos movimento.
