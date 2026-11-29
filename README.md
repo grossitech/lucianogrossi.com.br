@@ -23,6 +23,8 @@ Site estático hospedado via **GitHub Pages**, sem framework, sem bundler, sem d
 | `/artigos/` | Índice dos artigos |
 | `/artigos/osint/` | Série de 8 artigos sobre OSINT, com foco em privacidade e proteção |
 | `/artigos/curtas-com-ia/` | Série de 9 artigos sobre curtas com IA, do roteiro à entrega |
+| `/audiovisual/` | Curtas: índice dos filmes |
+| `/audiovisual/agent-cookie/` | Página do curta Agent Cookie: vídeo, ficha técnica, prêmios e os bastidores com os prompts |
 | `/venca-os-mitos-que-sabotam-sua-carreira/` | Landing page do livro |
 
 ## Design

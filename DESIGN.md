@@ -99,7 +99,7 @@ Uma ênfase por título.
 - O `8rem` no topo das páginas internas compensa o menu fixo (cerca de 63 px de altura).
 - Seções da home são separadas por `border-top: 1px solid var(--border)`.
 - Raios de borda pequenos: `4px` em cartões e campos, `2px`–`3px` em etiquetas. Nada arredondado demais.
-- Celular: abaixo de **600px**, grades de duas colunas viram uma e o menu esconde os links, ficando só o logo (regra em `style.css`, vale para todas as páginas).
+- Celular: abaixo de **600px**, grades de duas colunas viram uma e o menu esconde os links abaixo de **720px**, ficando só o logo (regra em `style.css`, vale para todas as páginas). Por isso, todo destino importante do menu também precisa de um link no conteúdo da home.
 - Nenhum elemento, nem decorativo, pode passar da largura da tela: no celular isso alarga a página inteira. Decoração posicionada fora do bloco precisa de `overflow-x: clip` no pai, como o brilho do topo da home.
 
 ---
@@ -118,12 +118,13 @@ Fixo no topo, fundo `rgba(10,10,10,0.85)` com `backdrop-filter: blur(12px)`, bor
     <a href="/#experiencia">experiência</a>
     <a href="/#projetos">projetos</a>
     <a href="/artigos/">artigos</a>
+    <a href="/audiovisual/">curtas</a>
     <a href="/#contato">contato</a>
   </div>
 </nav>
 ```
 
-Na home (`index.html`), os links usam âncoras locais: sobre, projetos, artigos, ferramentas, experiência, contato.
+Na home (`index.html`), os links usam âncoras locais: sobre, projetos, artigos, curtas (este vai para `/audiovisual/`), ferramentas, experiência, contato.
 
 ### Rótulo de página
 
@@ -170,6 +171,17 @@ Ordem do topo de um artigo: rótulo de página (`Série X · Parte N de T`), `h1
 O tempo de leitura conta 200 palavras por minuto. No fim do artigo, nesta ordem: caixa de destaque, link para o catálogo (quando houver), **Leia também** (`.leia`, com um artigo relacionado de outra série quando o assunto cruza e o link para a outra série) e a navegação anterior/próxima (`.cap-nav`).
 
 Cada artigo tem `meta description` e as tags Open Graph (`og:type` article, título, descrição, URL, data de publicação). Ao mover um artigo de endereço, o antigo vira página de redirecionamento com `noindex`, como os antigos `/osint/guia/` e `/audiovisual/guia/`.
+
+### Curtas
+
+Os filmes ficam em `/audiovisual/` (índice) e `/audiovisual/<filme>/`, numa página só: primeiro o filme, depois os bastidores (`#como-foi-feito`). Estilos em `audiovisual/curtas.css`; a página do filme usa `body.processo` (860 px) e também carrega `guia.css`.
+
+- **O filme (topo da página):** rótulo "Curta-metragem · ano", título com ênfase, título original em mono, sinopse de uma linha, linha de metadados, **festivais** (selos ou logos com link, ver abaixo), vídeo, pôster com a nota do diretor, ficha técnica (`.ficha`) e declaração de uso de IA (`.declaracao`).
+- **Festivais:** quando um festival é citado, entra com o selo ou o logo e o link para a página dele (`.festivais`, cartões com a imagem de 96 px e o texto ao lado; `.festivais.compacto` no índice). Imagens em `imagens/festivais/`, em WebP, preferindo versões brancas, que funcionam no fundo escuro; se o festival tiver selo de premiação, o selo é usado no lugar do logo. Nas menções no texto corrido, o nome do festival vira link. Exceção: dentro de um cartão que já é link (como o cartão do filme na home), só o texto.
+- **Vídeo:** o YouTube só carrega quando a pessoa clica (`.video`, botão com um fotograma e o ícone de play; o script troca pela `iframe` do `youtube-nocookie.com`). Sempre com link "abrir no YouTube".
+- **Bastidores (mesma página, depois de uma divisória):** bloco `.bastidores` com rótulo "Como foi feito", título, assinatura e aviso de spoiler, seguido de seções numeradas, números de destaque (`.numeros`), galerias de imagens (`.galeria`, `.galeria.tres`) com legenda em mono, prompts em blocos recolhíveis (`details.prompt`) com botão "copiar", e lições em caixa (`.licao`). Prompts entram exatamente como foram usados, copiados dos arquivos do filme.
+- **Imagens:** em `imagens/<filme>/`, WebP; os bastidores em `imagens/<filme>/processo/`. Cada filme tem o seu cartão de compartilhamento com o pôster no centro (`compartilhar-<filme>.jpg`).
+- Na home, o filme entra como cartão em Projetos.
 
 ### Caixa de destaque (artigos)
 
@@ -241,7 +253,7 @@ Na home, só o copyright. **Em janeiro, atualizar o ano em todas as páginas.**
 | `guia.css` | estilos dos artigos (`/artigos/`) |
 | `osint/catalogo.css` · `catalogo.js` | catálogo com busca, gerado de `osint/ferramentas.json` |
 
-Todo CSS e JS é linkado com `?v=N` (`style.css?v=2`, `guia.css?v=3`, `catalogo.css?v=2`, `catalogo.js?v=2`). Ao mudar um desses arquivos, aumente o número em todas as páginas que o usam, para o navegador não servir a versão antiga.
+Todo CSS e JS é linkado com `?v=N` (`style.css?v=3`, `guia.css?v=3`, `catalogo.css?v=2`, `catalogo.js?v=2`). Ao mudar um desses arquivos, aumente o número em todas as páginas que o usam, para o navegador não servir a versão antiga.
 
 Na home, seções com divisória usam `.sec-border` e o parágrafo de abertura de seção usa `.section-intro` (`.section-intro.tight` quando vem seguido de lista). Não use `style="..."` no HTML: crie uma classe.
 
