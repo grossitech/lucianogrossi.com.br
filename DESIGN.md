@@ -147,9 +147,9 @@ Ordem nas grades: o mais novo ou mais importante primeiro.
 
 ### Linha do tempo (`.timeline-item`)
 
-Grade de `180px` + resto. À esquerda, período em mono 11px `--muted`; à direita, papel (`.timeline-role`, 400), organização em mono laranja (`.timeline-company`), descrição em `--muted` e etiquetas. Usada em Hackathons, Experiência, Palestras e Formação.
+Grade de `180px` + resto. À esquerda, período em mono 11px `--muted`; à direita, papel (`.timeline-role`, 400), organização em mono laranja (`.timeline-company`), descrição em `--muted` e etiquetas. Usada em Projetos (hackathons), Experiência, Palestras e Formação.
 
-Usada também em Hackathons, onde cada item pode terminar com um link para o repositório (`.timeline-link`, mono 11px laranja, "repositório ↗"). Em Hackathons, o resultado só aparece quando houve prêmio; participação sem prêmio entra sem menção ao resultado.
+Usada também nos hackathons, que ficam dentro de Projetos, abaixo dos cartões, sob um subtítulo `.subsection-label` (mono 11px laranja maiúsculo, o mesmo estilo de rótulo). Cada item pode terminar com um link para o repositório (`.timeline-link`, mono 11px laranja, "repositório ↗"). Nos hackathons, o resultado só aparece quando houve prêmio; participação sem prêmio entra sem menção ao resultado.
 
 Variação para listas: `.cert-list`, com nome à esquerda e metadados em mono à direita (`instituição · ano · horas`).
 
